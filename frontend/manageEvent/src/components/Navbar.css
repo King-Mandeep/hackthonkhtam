@@ -1,0 +1,154 @@
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 1200px;
+  background-color: var(--nav-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.nav-container {
+  padding: 24px 40px; /* spacing for desktop */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+/* ---------------- Nav links ---------------- */
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background-color: var(--nav-hover);
+  transform: scale(1.05);
+}
+
+.nav-links a.active {
+  background-color: var(--nav-active);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* ---------------- Right buttons ---------------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: 1.6rem;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  background-color: var(--nav-hover);
+}
+
+/* Hamburger menu - hidden on desktop */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: 1.6rem;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background-color: var(--nav-hover);
+}
+
+/* ---------------- Mobile styles ---------------- */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: flex; 
+    gap: 30px;/* show hamburger */
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%; /* hidden initially */
+    height: 80vh; /* smaller sidebar */
+    width: 60%; /* smaller width */
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--nav-bg);
+    padding: 100px 20px 20px 20px;
+    gap: 20px;
+    border-radius: 20px 0 0 20px;
+    transition: right 0.3s ease;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.25);
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    width: 100%;
+    font-size: 1.4rem;
+    padding: 12px 16px;
+  }
+
+  .nav-right {
+    position: absolute;
+    right: 16px;
+    top: 50%;              /* vertically center relative to navbar */
+    transform: translateY(-50%); /* perfect vertical alignment */
+    display: flex;
+    align-items: center;
+    gap: 10px;             /* space between theme & hamburger buttons */
+  }
+
+  .theme-btn, .menu-btn {
+    padding: 8px;          /* consistent padding */
+    margin: 0;             /* remove extra margin */
+  }
+ 
+}
